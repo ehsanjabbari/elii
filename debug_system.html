@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔍 Debug Main System</title>
+    <style>
+        body { font-family: Arial; direction: rtl; padding: 20px; background: #1e1e1e; color: #00ff00; }
+        .test { margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .success { background: #0d4; }
+        .error { background: #d00; }
+        .info { background: #444; }
+        button { margin: 5px; padding: 8px 12px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Debug Main System</h1>
+    
+    <div class="test info">
+        <h3>🌐 Server Status</h3>
+        <div id="server-status">Testing...</div>
+    </div>
+    
+    <div class="test info">
+        <h3>📁 File Access</h3>
+        <div id="file-access">Testing...</div>
+    </div>
+    
+    <div class="test info">
+        <h3>🎯 Main System Tests</h3>
+        <div id="main-tests">
+            <button onclick="testMainSystem()">🧪 Test Main System</button>
+            <button onclick="testShowTab()">🔄 Test Show Tab</button>
+            <button onclick="testAddEntry()">➕ Test Add Entry</button>
+            <div id="test-results"></div>
+        </div>
+    </div>
+    
+    <div class="test info">
+        <h3>📋 Debug Logs</h3>
+        <div id="debug-log"></div>
+    </div>
+
+    <script>
+        function log(message) {
+            console.log(message);
+            const debugDiv = document.getElementById('debug-log');
+            debugDiv.innerHTML += `<div>[${new Date().toLocaleTimeString()}] ${message}</div>`;
+            debugDiv.scrollTop = debugDiv.scrollHeight;
+        }
+
+        async function testServer() {
+            try {
+                const response = await fetch('http://localhost:8006/index.html');
+                const status = response.ok ? '✅ Server OK' : `❌ Server Error: ${response.status}`;
+                document.getElementById('server-status').innerHTML = status;
+                log(`Server test: ${status}`);
+            } catch (error) {
+                document.getElementById('server-status').innerHTML = `❌ Connection Error: ${error.message}`;
+                log(`Server test failed: ${error.message}`);
+            }
+        }
+
+        async function testFileAccess() {
+            try {
+                const response = await fetch('http://localhost:8006/index.html');
+                const html = await response.text();
+                
+                if (html.includes('showTab')) {
+                    document.getElementById('file-access').innerHTML = '✅ File accessible, contains showTab';
+                    log('File access: showTab found');
+                } else {
+                    document.getElementById('file-access').innerHTML = '❌ File accessible but showTab missing';
+                    log('File access: showTab not found');
+                }
+                
+                if (html.includes('function init')) {
+                    log('File access: init function found');
+                } else {
+                    log('File access: init function missing');
+                }
+            } catch (error) {
+                document.getElementById('file-access').innerHTML = `❌ File access error: ${error.message}`;
+                log(`File access failed: ${error.message}`);
+            }
+        }
+
+        async function testMainSystem() {
+            log('Starting main system test...');
+            
+            try {
+                // Test opening main system
+                const win = window.open('http://localhost:8006/index.html', '_blank');
+                if (win) {
+                    document.getElementById('test-results').innerHTML = '✅ Main system opened in new tab';
+                    log('Main system opened successfully');
+                } else {
+                    document.getElementById('test-results').innerHTML = '❌ Could not open main system';
+                    log('Failed to open main system');
+                }
+            } catch (error) {
+                document.getElementById('test-results').innerHTML = `❌ Error: ${error.message}`;
+                log(`Main system test failed: ${error.message}`);
+            }
+        }
+
+        async function testShowTab() {
+            log('Testing showTab function...');
+            
+            try {
+                // Create iframe to test
+                const iframe = document.createElement('iframe');
+                iframe.style.width = '1px';
+                iframe.style.height = '1px';
+                iframe.style.position = 'absolute';
+                iframe.style.left = '-9999px';
+                
+                iframe.onload = async function() {
+                    try {
+                        const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                        const script = iframeDoc.createElement('script');
+                        
+                        // Test if showTab function exists
+                        script.textContent = `
+                            console.log('Testing showTab...');
+                            try {
+                                if (typeof showTab === 'function') {
+                                    console.log('✅ showTab function exists');
+                                    showTab('sales151');
+                                    console.log('✅ showTab called successfully');
+                                } else {
+                                    console.log('❌ showTab function not found');
+                                }
+                            } catch (error) {
+                                console.log('❌ Error calling showTab:', error);
+                            }
+                        `;
+                        
+                        iframeDoc.body.appendChild(script);
+                        
+                        document.getElementById('test-results').innerHTML = '✅ showTab test initiated';
+                        log('showTab test completed');
+                        
+                    } catch (error) {
+                        document.getElementById('test-results').innerHTML = `❌ showTab test error: ${error.message}`;
+                        log(`showTab test failed: ${error.message}`);
+                    }
+                };
+                
+                iframe.src = 'http://localhost:8006/index.html';
+                document.body.appendChild(iframe);
+                
+            } catch (error) {
+                document.getElementById('test-results').innerHTML = `❌ Error: ${error.message}`;
+                log(`showTab test failed: ${error.message}`);
+            }
+        }
+
+        async function testAddEntry() {
+            log('Testing addEntry function...');
+            
+            try {
+                const iframe = document.createElement('iframe');
+                iframe.style.width = '1px';
+                iframe.style.height = '1px';
+                iframe.style.position = 'absolute';
+                iframe.style.left = '-9999px';
+                
+                iframe.onload = async function() {
+                    try {
+                        const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                        const script = iframeDoc.createElement('script');
+                        
+                        script.textContent = `
+                            console.log('Testing addEntry...');
+                            try {
+                                if (typeof addEntry === 'function') {
+                                    console.log('✅ addEntry function exists');
+                                } else {
+                                    console.log('❌ addEntry function not found');
+                                }
+                            } catch (error) {
+                                console.log('❌ Error testing addEntry:', error);
+                            }
+                        `;
+                        
+                        iframeDoc.body.appendChild(script);
+                        
+                        document.getElementById('test-results').innerHTML = '✅ addEntry test initiated';
+                        log('addEntry test completed');
+                        
+                    } catch (error) {
+                        document.getElementById('test-results').innerHTML = `❌ addEntry test error: ${error.message}`;
+                        log(`addEntry test failed: ${error.message}`);
+                    }
+                };
+                
+                iframe.src = 'http://localhost:8006/index.html';
+                document.body.appendChild(iframe);
+                
+            } catch (error) {
+                document.getElementById('test-results').innerHTML = `❌ Error: ${error.message}`;
+                log(`addEntry test failed: ${error.message}`);
+            }
+        }
+
+        // Initialize tests
+        window.onload = function() {
+            log('🚀 Debug page loaded');
+            testServer();
+            testFileAccess();
+        };
+    </script>
+</body>
+</html>

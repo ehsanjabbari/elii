@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تست ساده سیستم</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            direction: rtl;
+        }
+        button {
+            margin: 5px;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .tab {
+            background: #2196F3;
+        }
+        .tab:hover {
+            background: #0b7dda;
+        }
+        .content {
+            display: none;
+            padding: 20px;
+            background: #f0f0f0;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .content.active {
+            display: block;
+        }
+        .tab.active {
+            background: #1976D2;
+        }
+        #toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 4px;
+            display: none;
+            z-index: 1000;
+        }
+        #toast.show {
+            display: block;
+        }
+        #console {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 10px;
+            font-family: monospace;
+            margin-top: 20px;
+            height: 150px;
+            overflow-y: auto;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 تست ساده سیستم انبارداری</h1>
+    
+    <!-- تب‌ها -->
+    <div>
+        <button class="tab active" onclick="showTab('entry')">📦 ورودی</button>
+        <button class="tab" onclick="showTab('sales')">🏪 فروش</button>
+        <button class="tab" onclick="showTab('inventory')">📊 موجودی</button>
+    </div>
+    
+    <!-- محتوای تب‌ها -->
+    <div id="entry" class="content active">
+        <h2>📦 تب ورودی</h2>
+        <p>این تب ورودی محصولات است.</p>
+        <button onclick="addProduct()">➕ افزودن محصول</button>
+        <button onclick="showToast('پیام تست از تب ورودی')">🧪 تست پیام</button>
+    </div>
+    
+    <div id="sales" class="content">
+        <h2>🏪 تب فروش</h2>
+        <p>این تب فروش محصولات است.</p>
+        <button onclick="showToast('پیام تست از تب فروش')">🧪 تست پیام</button>
+    </div>
+    
+    <div id="inventory" class="content">
+        <h2>📊 تب موجودی</h2>
+        <p>این تب موجودی محصولات است.</p>
+        <button onclick="showToast('پیام تست از تب موجودی')">🧪 تست پیام</button>
+    </div>
+    
+    <!-- پیام toast -->
+    <div id="toast"></div>
+    
+    <!-- کنسول خروجی -->
+    <h3>📋 لاگ کنسول:</h3>
+    <div id="console"></div>
+
+    <script>
+        // متغیرهای سراسری
+        let products = [];
+        let entryInvoices = [];
+        let salesInvoices = [];
+        
+        // کنسول محلی
+        function log(message) {
+            console.log(message);
+            document.getElementById('console').innerHTML += new Date().toLocaleTimeString() + ': ' + message + '<br>';
+            document.getElementById('console').scrollTop = document.getElementById('console').scrollHeight;
+        }
+
+        // تابع نمایش تب
+        function showTab(tabName) {
+            try {
+                log('🔄 تغییر تب به: ' + tabName);
+                
+                // پاک کردن کلاس active از همه تب‌ها
+                document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+                document.querySelectorAll('.content').forEach(content => content.classList.remove('active'));
+                
+                // فعال کردن تب انتخاب شده
+                const activeTab = document.querySelector(`[onclick="showTab('${tabName}')"]`);
+                const activeContent = document.getElementById(tabName);
+                
+                if (activeTab && activeContent) {
+                    activeTab.classList.add('active');
+                    activeContent.classList.add('active');
+                    log('✅ تب با موفقیت تغییر کرد');
+                } else {
+                    log('❌ خطا: تب یافت نشد');
+                }
+            } catch (error) {
+                log('❌ خطا در showTab: ' + error.message);
+                alert('خطا در تغییر تب: ' + error.message);
+            }
+        }
+
+        // تابع نمایش پیام
+        function showToast(message, type = 'success') {
+            try {
+                log('📢 نمایش پیام: ' + message);
+                
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.className = `toast ${type} show`;
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+                
+                log('✅ پیام نمایش داده شد');
+            } catch (error) {
+                log('❌ خطا در showToast: ' + error.message);
+                alert('خطا در نمایش پیام: ' + error.message);
+            }
+        }
+
+        // تابع افزودن محصول
+        function addProduct() {
+            try {
+                log('➕ شروع افزودن محصول');
+                
+                const name = prompt('نام محصول را وارد کنید:');
+                if (name) {
+                    const color = prompt('رنگ محصول را وارد کنید:');
+                    if (color) {
+                        const quantity = parseInt(prompt('تعداد را وارد کنید:'));
+                        if (quantity > 0) {
+                            const product = {
+                                id: Date.now(),
+                                name: name,
+                                color: color,
+                                quantity: quantity
+                            };
+                            
+                            products.push(product);
+                            log('✅ محصول اضافه شد: ' + name + ' - ' + color + ' (' + quantity + ')');
+                            showToast('محصول "' + name + '" با موفقیت اضافه شد');
+                        } else {
+                            log('❌ تعداد نامعتبر');
+                        }
+                    } else {
+                        log('❌ رنگ وارد نشد');
+                    }
+                } else {
+                    log('❌ نام وارد نشد');
+                }
+            } catch (error) {
+                log('❌ خطا در addProduct: ' + error.message);
+            }
+        }
+
+        // تست خودکار
+        function autoTest() {
+            log('🚀 شروع تست خودکار');
+            
+            setTimeout(() => {
+                log('🔄 تست تغییر تب');
+                showTab('sales');
+            }, 1000);
+            
+            setTimeout(() => {
+                log('🔄 تست تغییر تب دوباره');
+                showTab('inventory');
+            }, 2000);
+            
+            setTimeout(() => {
+                log('📢 تست پیام');
+                showToast('تست خودکار موفقیت‌آمیز بود');
+            }, 3000);
+        }
+
+        // بارگذاری صفحه
+        window.onload = function() {
+            log('🚀 صفحه بارگذاری شد');
+            log('🌐 User Agent: ' + navigator.userAgent);
+            
+            // شروع تست خودکار
+            setTimeout(autoTest, 500);
+        };
+
+        // مدیریت خطاهای عمومی
+        window.onerror = function(msg, url, lineNo, columnNo, error) {
+            log('💥 خطای عمومی: ' + msg + ' در خط ' + lineNo);
+            return false;
+        };
+    </script>
+</body>
+</html>

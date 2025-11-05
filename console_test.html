@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تست کنسول جاوااسکریپت</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            direction: rtl;
+        }
+        button {
+            margin: 5px;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .success { background-color: #4CAF50; color: white; }
+        .error { background-color: #f44336; color: white; }
+        .info { background-color: #2196F3; color: white; }
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f0f0;
+            border: 1px solid #ccc;
+            min-height: 100px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 تست کنسول جاوااسکریپت</h1>
+    
+    <button class="success" onclick="testBasic()">تست عملکرد پایه</button>
+    <button class="info" onclick="testFunctions()">تست توابع</button>
+    <button class="success" onclick="testDOM()">تست DOM</button>
+    <button class="error" onclick="testErrors()">تست خطاها</button>
+    
+    <div id="output">
+        <p>🔍 نتایج تست‌ها اینجا نمایش داده می‌شوند...</p>
+    </div>
+
+    <script>
+        function log(message) {
+            console.log(message);
+            document.getElementById('output').innerHTML += '<p>' + message + '</p>';
+        }
+
+        function testBasic() {
+            try {
+                log('✅ تست پایه: شروع شد');
+                
+                // تست متغیرها
+                let testVar = 'Hello World';
+                log('✅ متغیر: ' + testVar);
+                
+                // تست آرایه
+                let testArray = [1, 2, 3, 4, 5];
+                log('✅ آرایه: ' + testArray.length + ' عنصر');
+                
+                // تست شیء
+                let testObject = { name: 'تست', value: 42 };
+                log('✅ شیء: ' + testObject.name);
+                
+                log('✅ تست پایه: موفقیت‌آمیز بود');
+            } catch (error) {
+                log('❌ خطا در تست پایه: ' + error.message);
+            }
+        }
+
+        function testFunctions() {
+            try {
+                log('🔧 تست توابع: شروع شد');
+                
+                // تست تابع ساده
+                function testFunction(a, b) {
+                    return a + b;
+                }
+                
+                let result = testFunction(5, 3);
+                log('✅ تابع ساده: 5 + 3 = ' + result);
+                
+                // تست تابع arrow
+                const arrowFunction = (x, y) => x * y;
+                result = arrowFunction(4, 6);
+                log('✅ تابع arrow: 4 × 6 = ' + result);
+                
+                // تست setTimeout
+                setTimeout(() => {
+                    log('✅ setTimeout: کار کرد');
+                }, 100);
+                
+                log('🔧 تست توابع: موفقیت‌آمیز بود');
+            } catch (error) {
+                log('❌ خطا در تست توابع: ' + error.message);
+            }
+        }
+
+        function testDOM() {
+            try {
+                log('🎯 تست DOM: شروع شد');
+                
+                // تست انتخاب عناصر
+                let body = document.body;
+                log('✅ انتخاب body: ' + (body ? 'موفق' : 'ناموفق'));
+                
+                // تست ایجاد عنصر
+                let newDiv = document.createElement('div');
+                newDiv.textContent = 'عنصر تست';
+                newDiv.style.background = 'lightgreen';
+                newDiv.style.padding = '10px';
+                newDiv.style.margin = '10px 0';
+                document.body.appendChild(newDiv);
+                log('✅ ایجاد عنصر: موفق');
+                
+                // تست تغییر سبک
+                newDiv.style.color = 'red';
+                log('✅ تغییر سبک: موفق');
+                
+                log('🎯 تست DOM: موفقیت‌آمیز بود');
+            } catch (error) {
+                log('❌ خطا در تست DOM: ' + error.message);
+            }
+        }
+
+        function testErrors() {
+            try {
+                log('💥 تست خطاها: شروع شد');
+                
+                // تست خطای reference
+                try {
+                    let undefinedVar = nonExistentVariable;
+                } catch (e) {
+                    log('✅ خطای reference: دریافت شد');
+                }
+                
+                // تست خطای type
+                try {
+                    let num = 42;
+                    num.split(); // این خطا می‌دهد
+                } catch (e) {
+                    log('✅ خطای type: دریافت شد');
+                }
+                
+                // تست try-catch
+                try {
+                    throw new Error('خطای تست');
+                } catch (e) {
+                    log('✅ throw new Error: ' + e.message);
+                }
+                
+                log('💥 تست خطاها: موفقیت‌آمیز بود');
+            } catch (error) {
+                log('❌ خطا در تست خطاها: ' + error.message);
+            }
+        }
+
+        // بررسی وضعیت کلی
+        window.onload = function() {
+            log('🚀 صفحه بارگذاری شد');
+            log('🌐 User Agent: ' + navigator.userAgent);
+            log('📱 Screen: ' + screen.width + 'x' + screen.height);
+            log('🕒 زمان: ' + new Date().toLocaleString('fa-IR'));
+            
+            // بررسی console
+            if (console) {
+                log('✅ Console در دسترس است');
+            } else {
+                log('❌ Console در دسترس نیست');
+            }
+        };
+    </script>
+</body>
+</html>
